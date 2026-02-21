@@ -1,0 +1,46 @@
+<main class="min-h-screen py-10" style="background: var(--navy-950);">
+  <div class="max-w-screen-xl mx-auto px-6">
+    <div class="flex items-baseline gap-3 mb-8">
+      <p class="section-label">Your</p>
+      <h2 class="font-display text-3xl text-white">Favorites</h2>
+      @if (count > 0) {
+        <span class="text-sm text-slate-500">({{ count }} items)</span>
+      }
+    </div>
+
+    @if (count === 0) {
+      <div class="text-center py-20 card-dark rounded-2xl">
+        <div class="text-5xl mb-4">🤍</div>
+        <h3 class="font-display text-xl text-white mb-2">No favorites yet</h3>
+        <p class="text-slate-500 text-sm mb-6">Click the heart icon on any product to save it here.</p>
+        <a routerLink="/" class="btn-primary px-6 py-2.5 rounded-lg text-sm font-medium inline-block">Browse Products →</a>
+      </div>
+    } @else {
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        @for (product of favoriteProducts; track product.id) {
+          <div class="product-card rounded-2xl flex flex-col group relative">
+            <!-- Remove favorite button -->
+            <button (click)="removeFavorite(product.id)" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all" style="background: rgba(239,68,68,0.15); color: #ef4444;">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+            <!-- Image -->
+            <div class="p-6 flex items-center justify-center" style="background: rgba(255,255,255,0.03); border-radius: 16px 16px 0 0; min-height: 160px;">
+              <img [src]="product.urlImg" [alt]="product.name" class="max-h-32 object-contain transition-transform duration-300 group-hover:scale-105" />
+            </div>
+            <!-- Info -->
+            <div class="p-4 flex flex-col flex-1 gap-2">
+              <h4 class="text-sm font-medium text-white line-clamp-2 leading-snug">{{ product.name }}</h4>
+              <div class="flex items-baseline gap-2 mt-auto">
+                <span class="font-display text-lg" style="color: var(--teal-400);">{{ product.price | currency }}</span>
+                @if (product.previousPrice) {
+                  <span class="text-xs text-slate-500 line-through">{{ product.previousPrice | currency }}</span>
+                }
+              </div>
+              <a [routerLink]="['/products', product.id]" class="btn-primary w-full py-2 rounded-lg text-sm font-medium text-center mt-1">View Product</a>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</main>
